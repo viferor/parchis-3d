@@ -3,6 +3,6 @@
 "version":"1.0.0",
 "private":true,
 "scripts":{"build":"node build.js"},
-"dependencies":{"@capacitor/android":"6.2.1","@capacitor/core":"6.2.1","three":"0.128.0"},
+"dependencies":{"@capacitor/android":"6.2.1","@capacitor/core":"6.2.1","three":"0.128.0","cannon":"0.6.2"},
 "devDependencies":{"@capacitor/cli":"6.2.1"}
 }

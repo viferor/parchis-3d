@@ -15,15 +15,31 @@
 <body>
 <canvas id="cv"></canvas>
 <div id="load">Cargando tablero…</div>
-<header id="top"><div id="turn"><i></i><b>Parchís</b><span></span></div><button id="menuB" class="ib" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
-<footer id="bot"><div id="chips"></div><div id="dbox"><p id="msg"></p><button id="die" aria-label="Tirar el dado" disabled><div class="cube"></div></button></div></footer>
+<header id="top"><div id="turn"><i></i><b>Parchís</b><span></span></div><div class="tb"><button id="fitB" class="ib" aria-label="Mejor ajuste de la vista"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="lockB" class="ib" aria-label="Fijar la vista"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><button id="menuB" class="ib" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<footer id="bot"><div id="chips"></div><div id="dbox"><p id="msg"></p><button id="die" aria-label="Tirar el dado" disabled><div class="cube"></div><div class="cube c2"></div></button></div></footer>
 <div id="toast"></div>
 <section id="setup" class="ov"><div class="card">
 <h1 class="logo"><span>P</span><span>a</span><span>r</span><span>c</span><span>h</span><span>í</span><span>s</span> <em>3D</em></h1>
 <p class="sub">Reglas clásicas españolas</p>
 <label class="lb">Jugadores</label><div class="seg" id="sN"><button data-v="4">4</button><button data-v="6">6</button></div>
 <label class="lb">Modo</label><div class="seg" id="sM"><button data-v="0">Individual</button><button data-v="1">Por parejas</button></div>
+<label class="lb">Dados</label><div class="seg" id="sDd"><button data-v="0">Un dado</button><button data-v="1">Dos dados</button></div>
+<label class="lb">Fichas</label><div class="seg" id="sPz"><button data-v="p">Peón</button><button data-v="c">Clásica</button><button data-v="b">Bola</button></div>
 <label class="lb">Asientos <small>toca para cambiar</small></label><div id="seats"></div>
+<details class="rul"><summary>Reglas de la casa</summary>
+<label class="lb">Salir de casa</label><div class="seg" id="sSal"><button data-v="5">Con 5</button><button data-v="56">Con 5 o 6</button><button data-v="a">Con cualquiera</button></div>
+<div class="row"><span>Comer cuenta 20</span><button class="tg" data-r="c20" aria-label="Comer cuenta 20"></button></div>
+<div class="row"><span>Llegar a meta cuenta 10</span><button class="tg" data-r="c10" aria-label="Meta cuenta 10"></button></div>
+<div class="row"><span>El 6 cuenta 7 sin fichas en casa</span><button class="tg" data-r="s7" aria-label="El 6 cuenta 7"></button></div>
+<div class="row"><span>Tres seises: la ficha vuelve a casa</span><button class="tg" data-r="t6" aria-label="Castigo tres seises"></button></div>
+<div class="row"><span>Mover también hacia atrás (y comer hacia atrás)</span><button class="tg" data-r="bk" aria-label="Mover hacia atrás"></button></div>
+<div class="row"><span>Barreras que no se pueden cruzar</span><button class="tg" data-r="bar" aria-label="Barreras"></button></div>
+</details>
+<details class="rul"><summary>Nombres y colores</summary>
+<div id="cols"></div>
+<label class="lb" for="sat">Intensidad de los colores</label><input type="range" id="sat" min="0.5" max="1.8" step="0.05" value="1">
+<button id="colR" class="lnk">Restablecer colores</button>
+</details>
 <p id="err"></p>
 <button id="go" class="big">Jugar</button>
 <button id="cont" class="sec">Continuar partida guardada</button>
@@ -35,21 +51,25 @@
 <button id="mNew" class="sec">Nueva partida</button>
 <div class="row"><span>Girar el tablero hacia quien juega</span><button class="tg" id="tCam" aria-label="Girar tablero"></button></div>
 <div class="row"><span>Sonido</span><button class="tg" id="tSnd" aria-label="Sonido"></button></div>
-<label class="lb">Velocidad del ordenador</label><div class="seg" id="sSp"><button data-v="1">Normal</button><button data-v="0.5">Rápida</button><button data-v="0.08">Turbo</button></div>
+<details><summary>Personalizar sonidos</summary><label class="lb" for="vol">Volumen</label><input type="range" id="vol" min="0" max="1.5" step="0.05" value="1"><div id="sndL"></div><p class="hint">* Sonido por defecto. "Subir" acepta un audio tuyo de hasta 700 KB (mp3, wav u ogg).</p></details>
 <details><summary>Reglas</summary><ul>
-<li>Se sale de casa con un 5. Si puedes salir, es obligatorio.</li>
+<li>Se sale de casa con un 5 (o con lo que elijas en Reglas de la casa; con "cualquiera", la ficha sale y avanza lo que marque el dado). Con la regla clásica, si puedes salir es obligatorio.</li>
 <li>Con un 6 vuelves a tirar. Si no te quedan fichas en casa, el 6 cuenta 7.</li>
 <li>Tres seises seguidos: la última ficha movida vuelve a casa (salvo si ya está en su pasillo).</li>
 <li>Comer una ficha te da 20 casillas extra; llegar a meta, 10.</li>
 <li>En los seguros (casillas con círculo) no se come. En tu salida comes si hay dos fichas y una es rival.</li>
 <li>Dos fichas del mismo color forman barrera y nadie la cruza. Con un 6 debes abrirla si puedes.</li>
 <li>A la meta se entra con el número exacto.</li>
+<li>Con "Mover también hacia atrás", una ficha puede retroceder lo que marque el dado y comer así a quien tenga detrás. Como mucho llega a la casilla siguiente al seguro de entrada a su meta; nunca vuelve a casa ni sale del pasillo.</li>
+<li>Con dos dados, cada dado se usa por separado (en la misma ficha o en dos). Se sale con un 5 en un dado o si suman 5. Los dobles repiten tirada y tres dobles seguidos castigan como los tres seises.</li>
 <li>Parejas: los compañeros se sientan enfrente, no se comen entre sí y quien termina mueve las fichas de su compañero.</li>
-<li>Arrastra para girar el tablero y pellizca para ampliar.</li>
+<li>Arriba a la derecha: el botón de esquinas centra el tablero ocupando la mayor parte de la pantalla, y el candado fija la vista que tengas (vuelve a tocarlo para soltarla).</li>
+<li>Cuando te toca tirar, toca el dado o arrastra el dado que está sobre el tablero y suéltalo: sale en esa dirección y con más fuerza cuanto más rápido sea el gesto. Para mover, toca la ficha o arrástrala con el dedo hasta la casilla marcada. Arrastra para girar el tablero y pellizca para ampliar.</li>
 </ul></details>
 </div></section>
 <section id="win" class="ov hide"><div class="card"><h2 id="wT"></h2><p id="wS"></p><button id="wAg" class="big">Otra partida igual</button><button id="wMn" class="sec">Cambiar opciones</button></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cannon@0.6.2/build/cannon.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
