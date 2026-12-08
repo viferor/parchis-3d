@@ -28,7 +28,7 @@
 <label class="lb">Fichas</label><div class="seg" id="sPz"><button data-v="p">Peón</button><button data-v="c">Clásica</button><button data-v="b">Bola</button></div>
 <label class="lb">Asientos <small>toca para cambiar</small></label><div id="seats"></div>
 <details class="rul"><summary>Reglas de la casa</summary>
-<label class="lb">Salir de casa</label><div class="seg" id="sSal"><button data-v="5">Con 5</button><button data-v="56">Con 5 o 6</button><button data-v="a">Con cualquiera</button></div>
+<label class="lb">Salir de casa</label><div class="seg" id="sSal"><button data-v="5">Con 5</button><button data-v="56">Con 5 o 6</button><button data-v="a">Cualquiera en la 1.ª tirada</button></div>
 <div class="row"><span>Comer cuenta 20</span><button class="tg" data-r="c20" aria-label="Comer cuenta 20"></button></div>
 <div class="row"><span>Llegar a meta cuenta 10</span><button class="tg" data-r="c10" aria-label="Meta cuenta 10"></button></div>
 <div class="row"><span>El 6 cuenta 7 sin fichas en casa</span><button class="tg" data-r="s7" aria-label="El 6 cuenta 7"></button></div>
@@ -66,7 +66,7 @@
 <div class="row"><span>Sonido</span><button class="tg" id="tSnd" aria-label="Sonido"></button></div>
 <details><summary>Personalizar sonidos</summary><label class="lb" for="vol">Volumen</label><input type="range" id="vol" min="0" max="1.5" step="0.05" value="1"><div id="sndL"></div><p class="hint">* Sonido por defecto. "Subir" acepta un audio tuyo de hasta 700 KB (mp3, wav u ogg).</p></details>
 <details><summary>Reglas</summary><ul>
-<li>Se sale de casa con un 5 (o con lo que elijas en Reglas de la casa; con "cualquiera", la ficha sale y avanza lo que marque el dado). Con la regla clásica, si puedes salir es obligatorio.</li>
+<li>Se sale de casa con un 5 (o con lo que elijas en Reglas de la casa; con "cualquiera", solo en la primera tirada de cada jugador la ficha sale con cualquier número y avanza lo que marque el dado; después hace falta un 5). Con la regla clásica, si puedes salir es obligatorio.</li>
 <li>Con un 6 vuelves a tirar. Si no te quedan fichas en casa, el 6 cuenta 7.</li>
 <li>Tres seises seguidos: la última ficha movida vuelve a casa (salvo si ya está en su pasillo).</li>
 <li>Comer una ficha te da 20 casillas extra; llegar a meta, 10.</li>
@@ -74,12 +74,12 @@
 <li>Dos fichas del mismo color forman barrera y nadie la cruza. Con un 6 debes abrirla si puedes.</li>
 <li>A la meta se entra con el número exacto.</li>
 <li>Con "Mover también hacia atrás", una ficha puede retroceder lo que marque el dado y comer así a quien tenga detrás. Como mucho llega a la casilla siguiente al seguro de entrada a su meta; nunca vuelve a casa ni sale del pasillo.</li>
-<li>Con dos dados, cada dado se usa por separado (en la misma ficha o en dos). Se sale con un 5 en un dado o si suman 5. Los dobles repiten tirada y tres dobles seguidos castigan como los tres seises.</li>
+<li>Con dos dados, cada dado se usa por separado (en la misma ficha o en dos), o la suma de los dos de una vez con la misma ficha. Con dos dados el 6 no cuenta 7. Se sale con un 5 en un dado o si suman 5. Los dobles repiten tirada y tres dobles seguidos castigan como los tres seises.</li>
 <li>Variantes opcionales (Reglas de la casa): salida no obligatoria, comer en tu salida con una sola ficha rival, sin seguros, el 6 no repite, quien come vuelve a tirar, rebote en la meta, empezar con una ficha fuera y partida rápida ganando con 3 o 2 fichas en meta.</li>
 <li>Parejas: los compañeros se sientan enfrente, no comparten casilla (salvo en seguros): si el único movimiento posible cae sobre el compañero, se le come; esto se puede desactivar en Reglas de la casa. Quien termina mueve las fichas de su compañero.</li>
-<li>La flecha curva de arriba deshace tu último movimiento (hasta 10 seguidos) y te deja elegir otra vez con los mismos dados.</li>
+<li>La flecha curva de arriba deshace el último movimiento de una persona (hasta 10 seguidos), aunque después haya jugado el ordenador, y deja elegir otra vez con los mismos dados. Los movimientos del ordenador no se deshacen por separado: se repiten después.</li>
 <li>Arriba a la derecha: el botón de esquinas centra el tablero ocupando la mayor parte de la pantalla, y el candado fija la vista que tengas (vuelve a tocarlo para soltarla).</li>
-<li>Cuando te toca tirar, toca el dado o arrastra el dado que está sobre el tablero y suéltalo: sale en esa dirección y con más fuerza cuanto más rápido sea el gesto. Para mover, toca la ficha o arrástrala con el dedo hasta la casilla marcada. Arrastra para girar el tablero y pellizca para ampliar.</li>
+<li>Cuando te toca tirar, toca el dado o arrastra el dado que está sobre el tablero y suéltalo: sale en esa dirección y con más fuerza cuanto más rápido sea el gesto. Para mover, toca una ficha para ver sus jugadas y luego toca la casilla marcada, o arrástrala con el dedo hasta ella. Arrastra para girar el tablero y pellizca para ampliar.</li>
 </ul></details>
 </div></section>
 <section id="rank" class="ov hide"><div class="card"><h2>Clasificación</h2><div class="seg" id="rkS"><button data-v="w">Victorias</button><button data-v="p">Puntos</button><button data-v="g">Partidas</button><button data-v="c">Comidas</button></div><div id="rkT"></div><p class="hint">Puntos: victoria 10, cada ficha en meta 2, cada ficha comida 1. Cuentan las partidas terminadas.</p><button id="rkX" class="sec">Borrar clasificación y nombres</button><button id="rkB" class="lnk">Volver</button></div></section>
