@@ -94,3 +94,4 @@ details li{margin-bottom:5px}
 .bk{display:flex;flex-direction:column;gap:8px;margin:8px 0}.bkf{display:grid;place-items:center;cursor:pointer}#bkT{width:100%;box-sizing:border-box;border-radius:12px;border:2px solid var(--sf);background:var(--card);color:var(--tx);font:12px monospace;padding:8px;margin:6px 0;resize:vertical}
 .mh{display:flex;justify-content:space-between;align-items:center;gap:10px}.mh .ib{box-shadow:none;background:var(--sf)}#menu .card{gap:10px}
 #dP #go{width:100%}
+#lgT{max-height:45vh;overflow:auto;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;background:rgba(0,0,0,.25);border-radius:10px;padding:8px;margin:8px 0}
