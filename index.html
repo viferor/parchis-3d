@@ -15,7 +15,7 @@
 <body>
 <canvas id="cv"></canvas>
 <div id="load">Cargando tablero…</div>
-<header id="top"><div id="turn"><i></i><b>Parchís</b><span></span></div><div class="tb"><button id="undoB" class="ib" aria-label="Deshacer el último movimiento" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="fitB" class="ib" aria-label="Mejor ajuste de la vista"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="lockB" class="ib" aria-label="Fijar la vista"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><button id="menuB" class="ib" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<header id="top"><div id="turn"><i></i><b>Parchís</b><span></span></div><div class="tb"><button id="undoB" class="ib" aria-label="Deshacer el último movimiento" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="fitB" class="ib" aria-label="Mejor ajuste de la vista"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="alB" class="ib" aria-label="Alinear el tablero"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="lockB" class="ib" aria-label="Fijar la vista"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><button id="menuB" class="ib" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
 <footer id="bot"><div id="chips"></div><div id="dbox"><p id="msg"></p><button id="die" aria-label="Tirar el dado" disabled><div class="cube"></div><div class="cube c2"></div></button></div></footer>
 <div id="toast"></div><div id="nmv" class="hide"></div>
 <section id="home" class="hm"><div class="card"><h1 class="logo"><span>P</span><span>a</span><span>r</span><span>c</span><span>h</span><span>í</span><span>s</span> <em>3D</em></h1><button id="hQ" class="big">Inicio rápido</button><button id="hC" class="sec">Personalizar partida</button><button id="cont" class="sec">Continuar partida guardada</button></div></section>
@@ -35,7 +35,7 @@
 <div class="row"><span>Llegar a meta cuenta 10</span><button class="tg" data-r="c10" aria-label="Meta cuenta 10"></button></div>
 <div class="row"><span>El 6 cuenta 7 sin fichas en casa</span><button class="tg" data-r="s7" aria-label="El 6 cuenta 7"></button></div>
 <div class="row"><span>Con dos dados: sin fichas en casa, doble 1 cuenta 2 o 12 y doble 6 cuenta 12 o 14</span><button class="tg" data-r="dx" aria-label="Dobles especiales"></button></div>
-<div class="row"><span>Tres seises: la ficha vuelve a casa</span><button class="tg" data-r="t6" aria-label="Castigo tres seises"></button></div>
+<div class="row"><span>Tres seises seguidos (con dos dados, tres dobles de cualquier valor): la última ficha vuelve a casa</span><button class="tg" data-r="t6" aria-label="Castigo tres seises"></button></div>
 <div class="row"><span>Mover también hacia atrás (y comer hacia atrás)</span><button class="tg" data-r="bk" aria-label="Mover hacia atrás"></button></div>
 <div class="row"><span>Barreras que no se pueden cruzar</span><button class="tg" data-r="bar" aria-label="Barreras"></button></div>
 <label class="lb">Variantes</label>
@@ -68,7 +68,7 @@
 <details><summary>Cómo se juega</summary><ul>
 <li>Se sale de casa con un 5 (o con lo que elijas en Reglas de la casa; con "cualquiera", solo en la primera tirada de cada jugador la ficha sale con cualquier número y avanza lo que marque el dado; después hace falta un 5). Con la regla clásica, si puedes salir es obligatorio.</li>
 <li>Con un 6 vuelves a tirar. Si no te quedan fichas en casa, el 6 cuenta 7.</li>
-<li>Tres seises seguidos: la última ficha movida vuelve a casa (salvo si ya está en su pasillo).</li>
+<li>Tres seises seguidos, o con dos dados tres dobles seguidos de cualquier valor: la última ficha movida vuelve a casa (salvo si ya está en su pasillo).</li>
 <li>Comer una ficha te da 20 casillas extra; llegar a meta, 10.</li>
 <li>En los seguros (casillas con círculo) no se come. En tu salida comes si hay dos fichas y una es rival.</li>
 <li>Dos fichas del mismo color forman barrera y nadie la cruza. Con un 6 (o con dobles si se juega con dos dados) debes abrirla si puedes.</li>
