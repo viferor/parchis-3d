@@ -19,9 +19,11 @@
 <footer id="bot"><div id="chips"></div><div id="dbox"><p id="msg"></p><button id="die" aria-label="Tirar el dado" disabled><div class="cube"></div><div class="cube c2"></div></button></div></footer>
 <div id="toast"></div>
 <section id="home" class="hm"><div class="card"><h1 class="logo"><span>P</span><span>a</span><span>r</span><span>c</span><span>h</span><span>í</span><span>s</span> <em>3D</em></h1><button id="hQ" class="big">Inicio rápido</button><button id="hC" class="sec">Personalizar partida</button><button id="cont" class="sec">Continuar partida guardada</button></div></section>
-<section id="setup" class="ov hide"><div class="card">
-<h1 class="logo"><span>P</span><span>a</span><span>r</span><span>c</span><span>h</span><span>í</span><span>s</span> <em>3D</em></h1>
-<p class="sub">Personalizar partida</p>
+<section id="menu" class="ov hide"><div class="card">
+<div class="mh"><h2 id="mT">Menú</h2><button id="mX" class="ib" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<button id="mRes" class="big">Seguir jugando</button>
+<button id="mRk" class="sec">Clasificación</button>
+<details id="dP" class="rul"><summary>Partida nueva y reglas</summary>
 <label class="lb">Jugadores</label><div class="seg" id="sN"><button data-v="4">4</button><button data-v="6">6</button></div>
 <label class="lb">Modo</label><div class="seg" id="sM"><button data-v="0">Individual</button><button data-v="1">Por parejas</button></div>
 <label class="lb">Dados</label><div class="seg" id="sDd"><button data-v="0">Un dado</button><button data-v="1">Dos dados</button></div>
@@ -52,20 +54,15 @@
 <button id="colR" class="lnk">Restablecer colores</button>
 </details>
 <p id="err"></p>
-<button id="go" class="big">Jugar</button>
-<button id="back" class="lnk">Volver</button>
-</div></section>
-<section id="menu" class="ov hide"><div class="card">
-<h2 id="mT">Menú</h2>
-<button id="mRes" class="big">Seguir jugando</button>
-<button id="mNew" class="sec">Nueva partida</button>
-<button id="mCfg" class="sec">Personalizar partida</button>
-<button id="mRk" class="sec">Clasificación</button>
+<button id="go" class="big">Empezar partida</button>
+</details>
+<label class="lb">Vista y sonido</label>
 <div class="row"><span>Girar el tablero hacia quien juega</span><button class="tg" id="tCam" aria-label="Girar tablero"></button></div>
 <div class="row"><span>Tablero rectangular que llena la pantalla (4 jugadores)</span><button class="tg" id="tRc" aria-label="Tablero rectangular"></button></div>
 <div class="row"><span>Sonido</span><button class="tg" id="tSnd" aria-label="Sonido"></button></div>
 <details><summary>Personalizar sonidos</summary><label class="lb" for="vol">Volumen</label><input type="range" id="vol" min="0" max="1.5" step="0.05" value="1"><div id="sndL"></div><p class="hint">* Sonido por defecto. "Subir" acepta un audio tuyo de hasta 700 KB (mp3, wav u ogg).</p></details>
-<details><summary>Reglas</summary><ul>
+<details><summary>Copia de seguridad</summary><p class="hint">Guarda ajustes, reglas, colores, nombres, clasificación, sonidos propios y la partida guardada.</p><div class="bk"><button id="bkD" class="sec">Descargar copia</button><button id="bkC" class="sec">Copiar al portapapeles</button><label class="sec bkf">Restaurar desde archivo<input type="file" id="bkF" accept=".json,application/json,text/plain" hidden></label></div><textarea id="bkT" rows="3" placeholder="…o pega aquí el texto de una copia"></textarea><button id="bkR" class="sec">Restaurar texto pegado</button></details>
+<details><summary>Cómo se juega</summary><ul>
 <li>Se sale de casa con un 5 (o con lo que elijas en Reglas de la casa; con "cualquiera", solo en la primera tirada de cada jugador la ficha sale con cualquier número y avanza lo que marque el dado; después hace falta un 5). Con la regla clásica, si puedes salir es obligatorio.</li>
 <li>Con un 6 vuelves a tirar. Si no te quedan fichas en casa, el 6 cuenta 7.</li>
 <li>Tres seises seguidos: la última ficha movida vuelve a casa (salvo si ya está en su pasillo).</li>
@@ -81,6 +78,7 @@
 <li>Arriba a la derecha: el botón de esquinas centra el tablero ocupando la mayor parte de la pantalla, y el candado fija la vista que tengas (vuelve a tocarlo para soltarla).</li>
 <li>Cuando te toca tirar, toca el dado o arrastra el dado que está sobre el tablero y suéltalo: sale en esa dirección y con más fuerza cuanto más rápido sea el gesto. Para mover, toca una ficha para ver sus jugadas y luego toca la casilla marcada, o arrástrala con el dedo hasta ella. Arrastra para girar el tablero y pellizca para ampliar.</li>
 </ul></details>
+<button id="mNew" class="lnk">Salir al inicio</button>
 </div></section>
 <section id="rank" class="ov hide"><div class="card"><h2>Clasificación</h2><div class="seg" id="rkS"><button data-v="w">Victorias</button><button data-v="p">Puntos</button><button data-v="g">Partidas</button><button data-v="c">Comidas</button></div><div id="rkT"></div><p class="hint">Puntos: victoria 10, cada ficha en meta 2, cada ficha comida 1. Cuentan las partidas terminadas.</p><button id="rkX" class="sec">Borrar clasificación y nombres</button><button id="rkB" class="lnk">Volver</button></div></section>
 <section id="win" class="ov hide"><div class="card"><h2 id="wT"></h2><p id="wS"></p><button id="wAg" class="big">Otra partida igual</button><button id="wMn" class="sec">Cambiar opciones</button><button id="wRk" class="sec">Ver clasificación</button><button id="wHm" class="lnk">Volver al inicio</button></div></section>
