@@ -15,7 +15,7 @@
 <body>
 <canvas id="cv"></canvas>
 <div id="load">Cargando tablero…</div>
-<header id="top"><div id="turn"><i></i><b>Parchís</b><span></span></div><div class="tb"><button id="fitB" class="ib" aria-label="Mejor ajuste de la vista"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="lockB" class="ib" aria-label="Fijar la vista"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><button id="menuB" class="ib" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<header id="top"><div id="turn"><i></i><b>Parchís</b><span></span></div><div class="tb"><button id="undoB" class="ib" aria-label="Deshacer el último movimiento" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="fitB" class="ib" aria-label="Mejor ajuste de la vista"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="lockB" class="ib" aria-label="Fijar la vista"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><button id="menuB" class="ib" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
 <footer id="bot"><div id="chips"></div><div id="dbox"><p id="msg"></p><button id="die" aria-label="Tirar el dado" disabled><div class="cube"></div><div class="cube c2"></div></button></div></footer>
 <div id="toast"></div>
 <section id="home" class="hm"><div class="card"><h1 class="logo"><span>P</span><span>a</span><span>r</span><span>c</span><span>h</span><span>í</span><span>s</span> <em>3D</em></h1><button id="hQ" class="big">Inicio rápido</button><button id="hC" class="sec">Personalizar partida</button><button id="cont" class="sec">Continuar partida guardada</button></div></section>
@@ -40,6 +40,7 @@
 <div class="row"><span>En tu salida comes aunque haya una sola ficha rival</span><button class="tg" data-r="cs" aria-label="Comer en la salida"></button></div>
 <div class="row"><span>Sin seguros: se come en cualquier casilla</span><button class="tg" data-r="ss" aria-label="Sin seguros"></button></div>
 <div class="row"><span>El 6 (o los dobles) repite tirada</span><button class="tg" data-r="r6" aria-label="El 6 repite"></button></div>
+<div class="row"><span>Por parejas: no se comparte casilla con el compañero (si es el único movimiento, se le come)</span><button class="tg" data-r="cm" aria-label="No compartir casilla con el compañero"></button></div>
 <div class="row"><span>Quien come vuelve a tirar</span><button class="tg" data-r="rc" aria-label="Comer repite"></button></div>
 <div class="row"><span>Rebote en la meta: si te pasas, retrocedes lo que sobra</span><button class="tg" data-r="reb" aria-label="Rebote en meta"></button></div>
 <div class="row"><span>Empezar con una ficha ya en la salida</span><button class="tg" data-r="f1" aria-label="Una ficha fuera"></button></div>
@@ -75,7 +76,8 @@
 <li>Con "Mover también hacia atrás", una ficha puede retroceder lo que marque el dado y comer así a quien tenga detrás. Como mucho llega a la casilla siguiente al seguro de entrada a su meta; nunca vuelve a casa ni sale del pasillo.</li>
 <li>Con dos dados, cada dado se usa por separado (en la misma ficha o en dos). Se sale con un 5 en un dado o si suman 5. Los dobles repiten tirada y tres dobles seguidos castigan como los tres seises.</li>
 <li>Variantes opcionales (Reglas de la casa): salida no obligatoria, comer en tu salida con una sola ficha rival, sin seguros, el 6 no repite, quien come vuelve a tirar, rebote en la meta, empezar con una ficha fuera y partida rápida ganando con 3 o 2 fichas en meta.</li>
-<li>Parejas: los compañeros se sientan enfrente, no se comen entre sí y quien termina mueve las fichas de su compañero.</li>
+<li>Parejas: los compañeros se sientan enfrente, no comparten casilla (salvo en seguros): si el único movimiento posible cae sobre el compañero, se le come; esto se puede desactivar en Reglas de la casa. Quien termina mueve las fichas de su compañero.</li>
+<li>La flecha curva de arriba deshace tu último movimiento (hasta 10 seguidos) y te deja elegir otra vez con los mismos dados.</li>
 <li>Arriba a la derecha: el botón de esquinas centra el tablero ocupando la mayor parte de la pantalla, y el candado fija la vista que tengas (vuelve a tocarlo para soltarla).</li>
 <li>Cuando te toca tirar, toca el dado o arrastra el dado que está sobre el tablero y suéltalo: sale en esa dirección y con más fuerza cuanto más rápido sea el gesto. Para mover, toca la ficha o arrástrala con el dedo hasta la casilla marcada. Arrastra para girar el tablero y pellizca para ampliar.</li>
 </ul></details>
