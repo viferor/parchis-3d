@@ -18,9 +18,10 @@
 <header id="top"><div id="turn"><i></i><b>Parchís</b><span></span></div><div class="tb"><button id="fitB" class="ib" aria-label="Mejor ajuste de la vista"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="lockB" class="ib" aria-label="Fijar la vista"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><button id="menuB" class="ib" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
 <footer id="bot"><div id="chips"></div><div id="dbox"><p id="msg"></p><button id="die" aria-label="Tirar el dado" disabled><div class="cube"></div><div class="cube c2"></div></button></div></footer>
 <div id="toast"></div>
-<section id="setup" class="ov"><div class="card">
+<section id="home" class="hm"><div class="card"><h1 class="logo"><span>P</span><span>a</span><span>r</span><span>c</span><span>h</span><span>í</span><span>s</span> <em>3D</em></h1><button id="hQ" class="big">Inicio rápido</button><button id="hC" class="sec">Personalizar partida</button><button id="cont" class="sec">Continuar partida guardada</button></div></section>
+<section id="setup" class="ov hide"><div class="card">
 <h1 class="logo"><span>P</span><span>a</span><span>r</span><span>c</span><span>h</span><span>í</span><span>s</span> <em>3D</em></h1>
-<p class="sub">Reglas clásicas españolas</p>
+<p class="sub">Personalizar partida</p>
 <label class="lb">Jugadores</label><div class="seg" id="sN"><button data-v="4">4</button><button data-v="6">6</button></div>
 <label class="lb">Modo</label><div class="seg" id="sM"><button data-v="0">Individual</button><button data-v="1">Por parejas</button></div>
 <label class="lb">Dados</label><div class="seg" id="sDd"><button data-v="0">Un dado</button><button data-v="1">Dos dados</button></div>
@@ -37,18 +38,19 @@
 </details>
 <details class="rul"><summary>Nombres y colores</summary>
 <div id="cols"></div>
-<label class="lb" for="sat">Intensidad de los colores</label><input type="range" id="sat" min="0.5" max="1.8" step="0.05" value="1">
+<label class="lb" for="sat">Intensidad de los colores</label><datalist id="nmH"></datalist><input type="range" id="sat" min="0.5" max="1.8" step="0.05" value="1">
 <button id="colR" class="lnk">Restablecer colores</button>
 </details>
 <p id="err"></p>
 <button id="go" class="big">Jugar</button>
-<button id="cont" class="sec">Continuar partida guardada</button>
-<button id="back" class="lnk">Volver a la partida</button>
+<button id="back" class="lnk">Volver</button>
 </div></section>
 <section id="menu" class="ov hide"><div class="card">
-<h2>Pausa</h2>
+<h2 id="mT">Menú</h2>
 <button id="mRes" class="big">Seguir jugando</button>
 <button id="mNew" class="sec">Nueva partida</button>
+<button id="mCfg" class="sec">Personalizar partida</button>
+<button id="mRk" class="sec">Clasificación</button>
 <div class="row"><span>Girar el tablero hacia quien juega</span><button class="tg" id="tCam" aria-label="Girar tablero"></button></div>
 <div class="row"><span>Sonido</span><button class="tg" id="tSnd" aria-label="Sonido"></button></div>
 <details><summary>Personalizar sonidos</summary><label class="lb" for="vol">Volumen</label><input type="range" id="vol" min="0" max="1.5" step="0.05" value="1"><div id="sndL"></div><p class="hint">* Sonido por defecto. "Subir" acepta un audio tuyo de hasta 700 KB (mp3, wav u ogg).</p></details>
@@ -67,7 +69,8 @@
 <li>Cuando te toca tirar, toca el dado o arrastra el dado que está sobre el tablero y suéltalo: sale en esa dirección y con más fuerza cuanto más rápido sea el gesto. Para mover, toca la ficha o arrástrala con el dedo hasta la casilla marcada. Arrastra para girar el tablero y pellizca para ampliar.</li>
 </ul></details>
 </div></section>
-<section id="win" class="ov hide"><div class="card"><h2 id="wT"></h2><p id="wS"></p><button id="wAg" class="big">Otra partida igual</button><button id="wMn" class="sec">Cambiar opciones</button></div></section>
+<section id="rank" class="ov hide"><div class="card"><h2>Clasificación</h2><div class="seg" id="rkS"><button data-v="w">Victorias</button><button data-v="p">Puntos</button><button data-v="g">Partidas</button><button data-v="c">Comidas</button></div><div id="rkT"></div><p class="hint">Puntos: victoria 10, cada ficha en meta 2, cada ficha comida 1. Cuentan las partidas terminadas.</p><button id="rkX" class="sec">Borrar clasificación y nombres</button><button id="rkB" class="lnk">Volver</button></div></section>
+<section id="win" class="ov hide"><div class="card"><h2 id="wT"></h2><p id="wS"></p><button id="wAg" class="big">Otra partida igual</button><button id="wMn" class="sec">Cambiar opciones</button><button id="wRk" class="sec">Ver clasificación</button><button id="wHm" class="lnk">Volver al inicio</button></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/cannon@0.6.2/build/cannon.min.js"></script>
 <script src="script.js"></script>
