@@ -32,7 +32,7 @@ SC.add(new THREE.HemisphereLight(0xffffff,0x40566e,.25));
 const DL=new THREE.DirectionalLight(0xfff0dc,1.15);DL.position.set(7,22,9);DL.castShadow=true;DL.shadow.mapSize.set(2048,2048);DL.shadow.bias=-.0004;DL.shadow.normalBias=.02;SC.add(DL);
 const FL=new THREE.DirectionalLight(0xa8dcff,.35);FL.position.set(-10,8,-12);SC.add(FL);
 const BG=new THREE.Group(),PC=new THREE.Group(),MK=new THREE.Group();SC.add(BG,PC,MK);
-for(let i=0;i<32;i++){const m=new THREE.Mesh(new THREE.CircleGeometry(.36,28).rotateX(-PI/2),new THREE.MeshBasicMaterial({transparent:true,opacity:.85,depthWrite:false}));const r=new THREE.Mesh(new THREE.RingGeometry(.36,.5,32).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0x14181f,transparent:true,opacity:.9,depthWrite:false}));r.position.y=.005;m.add(r);{const g=new THREE.ConeGeometry(.36,.68,20).rotateX(PI),c=new THREE.Mesh(g,new THREE.MeshBasicMaterial({depthTest:false,transparent:true})),o=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x14181f,side:THREE.BackSide,depthTest:false,transparent:true}));o.scale.setScalar(1.3);c.position.y=o.position.y=1.5;c.renderOrder=11;o.renderOrder=10;m.add(o,c);m.userData.c=c}m.visible=false;MK.add(m)}
+for(let i=0;i<32;i++){const m=new THREE.Mesh(new THREE.CircleGeometry(.36,28).rotateX(-PI/2),new THREE.MeshBasicMaterial({transparent:true,opacity:.85,depthWrite:false}));const r=new THREE.Mesh(new THREE.RingGeometry(.36,.5,32).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0x14181f,transparent:true,opacity:.9,depthWrite:false}));r.position.y=.005;m.add(r);{const g=new THREE.ConeGeometry(.36,.68,20).rotateX(PI),c=new THREE.Mesh(g,new THREE.MeshBasicMaterial({depthTest:false,transparent:true})),o=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x14181f,side:THREE.BackSide,depthTest:false,transparent:true}));o.scale.setScalar(1.3);c.position.y=o.position.y=1.5;c.renderOrder=11;o.renderOrder=10;const sg=new THREE.CylinderGeometry(.05,.05,1.2,10),st=new THREE.Mesh(sg,c.material),so=new THREE.Mesh(sg,o.material);so.scale.set(2,1.02,2);st.position.y=so.position.y=.6;st.renderOrder=11;so.renderOrder=10;m.add(so,st,o,c);m.userData.c=c}m.visible=false;MK.add(m)}
 function board(kp){const Bx=B+(XA==0?XE:0),By=B+(XA==1?XE:0),Bm=Math.max(Bx,By);
 while(BG.children.length)BG.remove(BG.children[0]);
 const mk=(C,bm)=>{const c2=document.createElement('canvas');c2.width=Math.round(C*Bx/Bm);c2.height=Math.round(C*By/Bm);const x=c2.getContext('2d'),s=C/(2*Bm),X=p=>[(p[0]+Bx)*s,(By-p[1])*s];
@@ -161,10 +161,10 @@ const reach=(A,a,D,dd)=>{if(a==HOME||a>EP||dd==HOME||dd>EP)return 0;const d=(abs
 for(const[Q,p]of T){v+=pv(p);if(lone(Q,p)){let r=0;for(const[A,a]of E)r+=reach(A,a,Q,p);v-=Math.min(.9,r)*(pv(p)+25)}}
 let ev=0;for(const[Q,p]of E){ev+=pv(p);if(lone(Q,p)){let r=0;for(const[A,a]of T)r+=reach(A,a,Q,p);ev-=Math.min(.9,r)*(pv(p)+25)*.35}}
 v-=ev/tm;
-if(G.r.bar)for(const[k,o]of O)if(o.length==2&&o[0]===o[1]&&ally(o[0],P)){const[Q]=o,qi=G.pl.indexOf(Q),bp=pos[qi].find(p=>keyOf(Q,p)==k);for(const[A,a]of E.concat(T)){if(A===Q||a==HOME||a>EP)continue;const d=(abs(Q,bp)-abs(A,a)+S)%S;if(d>=1&&d<=12&&a+d<=EP)v+=ally(A,P)?-7:5}}
+if(G.r.bar)for(const[k,o]of O)if(o.length==2&&o[0]===o[1]&&ally(o[0],P)){const[Q]=o,qi=G.pl.indexOf(Q),bp=pos[qi].find(p=>keyOf(Q,p)==k);for(const[A,a]of E.concat(T)){if(A===Q||a==HOME||a>EP)continue;const d=(abs(Q,bp)-abs(A,a)+S)%S;if(d>=1&&d<=12&&a+d<=EP)v+=ally(A,P)?(A===P?-7:d<=6?-34:-24):5}}
 return v}
 function score(m){const P=m.pl,pos=G.pl.map(Q=>Q.p.slice()),pi=G.pl.indexOf(P);pos[pi][m.i]=m.to;if(m.cap)pos[G.pl.indexOf(m.cap.pl)][m.cap.i]=HOME;
-let s=evalS(P,pos);if(m.cap&&G.r.c20)s+=14;if(m.to==MP&&G.r.c10)s+=7;return s+Math.random()*1.5}
+let s=evalS(P,pos);if(m.cap&&G.r.c20){let b=-1e9;pos[pi].forEach((p,i)=>{if(p==HOME||p>=MP||p+20>MP)return;const q=pos.map(a=>a.slice());q[pi][i]=p+20;b=Math.max(b,evalS(P,q)+(p+20==MP&&G.r.c10?7:0))});s=b>-1e9?Math.max(s,b)+3:s+2}if(m.to==MP&&G.r.c10)s+=7;return s+Math.random()*1.5}
 const best=ms=>ms.reduce((a,m)=>(m.sc=score(m),!a||m.sc>a.sc?m:a),null);
 function rpos(P,i){const r=Math.max(.3,hr()-.55);let b=[0,0];for(let t=0;t<80;t++){const a=Math.random()*2*PI,d=Math.sqrt(Math.random())*r,q=[Math.cos(a)*d,Math.sin(a)*d];b=q;if(P.ho.every((o,j)=>j==i||!o||Math.hypot(o[0]-q[0],o[1]-q[1])>1.02))break}return b}
 function slot(P,p,i,j,n){if(p==HOME){const h=hc(P.k);P.ho=P.ho||[];if(!P.ho[i])P.ho[i]=rpos(P,i);return[h[0]+P.ho[i][0],h[1]+P.ho[i][1]]}
@@ -178,7 +178,7 @@ function ui(P){TP=P;document.documentElement.style.setProperty('--pc',P.c);$('#t
 async function roll(P){
 if(pt(P)=='h'){$('#die').disabled=false;$('#die').classList.add('go');restDice(P);msg('Toca el tablero o arrastra el dado para lanzarlo');await new Promise(r=>waitRoll=r);$('#die').disabled=true;$('#die').classList.remove('go')}else{msg('Pensando…');await W(sl(900*SP()))}
 if(!FLK){rollS();await W(sl(300*SP()))}msg('');const ds=await W(throwDice(P,G.r.dd?2:1));ds.forEach((d,i)=>showDie(d,400,i));msg('Sale '+ds.join(' y '));await W(sl(800*SP()));return ds}
-async function pick(P,ms){if(pt(P)=='c'){hl(ms);await W(sl(900*SP()));hl([]);return best(ms)}
+async function pick(P,ms){if(pt(P)=='c'){await W(sl(900*SP()));return best(ms)}
 if(ms.length==1){await W(sl(400*SP()));return ms[0]}
 const g0=ms[0],one=ms.every(m=>m.pl===g0.pl&&m.from==g0.from),sel=one?{pl:g0.pl,from:g0.from}:null;hl(ms,sel);const m=await new Promise(r=>waitPick={ms,r,sel});hl([]);return m}
 function tap(cx,cy){if(waitRoll){const r=waitRoll;waitRoll=null;return r()}if(!waitPick)return;const w=waitPick,dst=v=>{const q=v.clone().project(CAM);return Math.hypot((q.x+1)/2*innerWidth-cx,(1-q.y)/2*innerHeight-cy)};let b=null,bd=50;for(const m of w.ms)if(m.mk){const d=dst(m.mk);if(d<bd){bd=d;b=m}}const h=pieceAt(w.ms,cx,cy);if(b&&!h){waitPick=null;return w.r(b)}const pc=h&&h.m;if(!pc)return;w.sel={pl:pc.pl,from:pc.from};hl(w.ms,w.sel);play('ficha',.3)}
