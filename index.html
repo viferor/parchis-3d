@@ -17,7 +17,7 @@
 <div id="load">Cargando tablero…</div>
 <header id="top"><div id="turn"><i></i><b>Parchís</b><span></span></div><div class="tb"><button id="undoB" class="ib" aria-label="Deshacer el último movimiento" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="fitB" class="ib" aria-label="Mejor ajuste de la vista"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="lockB" class="ib" aria-label="Fijar la vista"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><button id="menuB" class="ib" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
 <footer id="bot"><div id="chips"></div><div id="dbox"><p id="msg"></p><button id="die" aria-label="Tirar el dado" disabled><div class="cube"></div><div class="cube c2"></div></button></div></footer>
-<div id="toast"></div>
+<div id="toast"></div><div id="nmv" class="hide"></div>
 <section id="home" class="hm"><div class="card"><h1 class="logo"><span>P</span><span>a</span><span>r</span><span>c</span><span>h</span><span>í</span><span>s</span> <em>3D</em></h1><button id="hQ" class="big">Inicio rápido</button><button id="hC" class="sec">Personalizar partida</button><button id="cont" class="sec">Continuar partida guardada</button></div></section>
 <section id="menu" class="ov hide"><div class="card">
 <div class="mh"><h2 id="mT">Menú</h2><button id="mX" class="ib" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -60,6 +60,7 @@
 <label class="lb">Vista y sonido</label>
 <div class="row"><span>Girar el tablero hacia quien juega</span><button class="tg" id="tCam" aria-label="Girar tablero"></button></div>
 <div class="row"><span>Tablero rectangular que llena la pantalla (4 jugadores)</span><button class="tg" id="tRc" aria-label="Tablero rectangular"></button></div>
+<div class="row"><span>Vistas guardadas</span><button id="vSv" class="sec">Guardar vista actual</button></div><div id="vL"></div>
 <div class="row"><span>Sonido</span><button class="tg" id="tSnd" aria-label="Sonido"></button></div>
 <details><summary>Personalizar sonidos</summary><label class="lb" for="vol">Volumen</label><input type="range" id="vol" min="0" max="1.5" step="0.05" value="1"><div id="sndL"></div><p class="hint">* Sonido por defecto. "Subir" acepta un audio tuyo de hasta 700 KB (mp3, wav u ogg).</p></details>
 <details><summary>Copia de seguridad</summary><p class="hint">Guarda ajustes, reglas, colores, nombres, clasificación, sonidos propios y la partida guardada.</p><div class="bk"><button id="bkD" class="sec">Descargar copia</button><button id="bkC" class="sec">Copiar al portapapeles</button><label class="sec bkf">Restaurar desde archivo<input type="file" id="bkF" accept=".json,application/json,text/plain" hidden></label></div><textarea id="bkT" rows="3" placeholder="…o pega aquí el texto de una copia"></textarea><button id="bkR" class="sec">Restaurar texto pegado</button></details>
