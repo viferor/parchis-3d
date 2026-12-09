@@ -159,10 +159,12 @@ const tm=new Set(G.pl.filter(Q=>!ally(Q,P)).map(Q=>G.pairs?Q.team:Q.k)).size||1;
 const lone=(Q,p)=>{if(p==HOME||p>EP)return false;const k=keyOf(Q,p),o=O.get(k)||[];return o.length==1&&!sf(abs(Q,p))};
 const reach=(A,a,D,dd)=>{if(a==HOME||a>EP||dd==HOME||dd>EP)return 0;const d=(abs(D,dd)-abs(A,a)+S)%S;let r=0;if(d>=1&&a+d<=EP)r+=prb(d);if(G.r.bk){const b=S-d;if(b>=1&&a-b>=MINP)r+=prb(b)}if(G.r.c20&&d==20&&a+d<=EP)r+=.05;return r};
 const nb=new Map(),hm=new Map();G.pl.forEach((Q,qi)=>{nb.set(Q,pos[qi].filter(p=>p!=HOME&&p<=EP).length);hm.set(Q,pos[qi].some(p=>p==HOME))});
-for(const[Q,p]of T){v+=pv(p);if(lone(Q,p)){let r=0;for(const[A,a]of E)r+=reach(A,a,Q,p)*(nb.get(A)==1?1.3:1);if(G.r.dd)for(const A of G.pl){if(ally(A,P)||!hm.get(A))continue;const d=(abs(Q,p)-EX(A.k)+S)%S;if(d>=1&&d<=6)r+=d==5?1/36:2/36}v-=Math.min(.95,r)*(pv(p)*1.3+20)}}
+const mt=G.pairs?G.pl.find(Q=>Q!==P&&ally(Q,P)):null,sp_=Q=>pos[G.pl.indexOf(Q)].reduce((x,p)=>x+pv(p),0),ld=mt&&sp_(mt)>sp_(P)+20?1:0,wq=Q=>Q===mt&&ld?1.2:1;
+if(mt&&hm.get(mt)){const o=O.get('t'+EX(mt.k))||[];if(o.length==2&&o.every(Q=>ally(Q,P)))v-=ld?45:30}
+for(const[Q,p]of T){v+=pv(p)*wq(Q);if(lone(Q,p)){let r=0;for(const[A,a]of E)r+=reach(A,a,Q,p)*(nb.get(A)==1?1.3:1);if(G.r.dd)for(const A of G.pl){if(ally(A,P)||!hm.get(A))continue;const d=(abs(Q,p)-EX(A.k)+S)%S;if(d>=1&&d<=6)r+=d==5?1/36:2/36}v-=Math.min(.95,r)*(pv(p)*1.3+45)*wq(Q)}}
 let ev=0;for(const[Q,p]of E){ev+=pv(p);if(lone(Q,p)){let r=0;for(const[A,a]of T)r+=reach(A,a,Q,p);ev-=Math.min(.9,r)*(pv(p)+25)*.35}}
 v-=ev/tm;
-if(G.r.bar)for(const[k,o]of O)if(o.length==2&&o[0]===o[1]&&ally(o[0],P)){const[Q]=o,qi=G.pl.indexOf(Q),bp=pos[qi].find(p=>keyOf(Q,p)==k);for(const[A,a]of E.concat(T)){if(A===Q||a==HOME||a>EP)continue;const d=(abs(Q,bp)-abs(A,a)+S)%S;if(d>=1&&d<=12&&a+d<=EP)v+=ally(A,P)?(A===P?-7:d<=6?-34:-24):5}}
+if(G.r.bar)for(const[k,o]of O)if(o.length==2&&o[0]===o[1]&&ally(o[0],P)){v+=4;const[Q]=o,qi=G.pl.indexOf(Q),bp=pos[qi].find(p=>keyOf(Q,p)==k);for(const[A,a]of E.concat(T)){if(A===Q||a==HOME||a>EP)continue;const d=(abs(Q,bp)-abs(A,a)+S)%S;if(d>=1&&d<=12&&a+d<=EP)v+=ally(A,P)?(A===P?-7:(d<=6?-34:-24)*(A===mt&&ld?1.5:1)):5}}
 return v}
 function score(m){const P=m.pl,pos=G.pl.map(Q=>Q.p.slice()),pi=G.pl.indexOf(P);pos[pi][m.i]=m.to;if(m.cap)pos[G.pl.indexOf(m.cap.pl)][m.cap.i]=HOME;
 let s=evalS(P,pos);if(m.cap&&G.r.c20){let b=-1e9;pos[pi].forEach((p,i)=>{if(p==HOME||p>=MP||p+20>MP)return;const q=pos.map(a=>a.slice());q[pi][i]=p+20;b=Math.max(b,evalS(P,q)+(p+20==MP&&G.r.c10?7:0))});s=b>-1e9?Math.max(s,b)+3:s+2}if(m.to==MP&&G.r.c10)s+=7;return s+Math.random()*1.5}
@@ -235,7 +237,10 @@ if(!lite||!$('#cols').children.length||$('#cols').children.length!=CF.n)$('#cols
 if(!G){if(lite){clearTimeout(setupUI.t);setupUI.t=setTimeout(()=>board(),250);return}while(PC.children.length)PC.remove(PC.children[0]);hl0();geo(CF.n);board()}}
 $('#sN').onclick=e=>{const b=e.target.closest('button');if(!b)return;CF.n=+b.dataset.v;sv();setupUI()};
 $('#sM').onclick=e=>{const b=e.target.closest('button');if(!b)return;CF.pr=+b.dataset.v;if(CF.pr)CF.s=CF.s.map(t=>t=='x'?'c':t);sv();setupUI()};
-$('#seats').onclick=e=>{const b=e.target.closest('.seat');if(!b)return;const k=+b.dataset.k,o=CF.pr?['h','c']:['h','c','x'];CF.s[k]=o[(o.indexOf(CF.s[k])+1)%o.length];sv();setupUI();const P=G&&!G.over&&G.pl.find(Q=>Q.k==k);if(P&&CF.s[k]!='x'){P.t=CF.s[k];if(G.cf&&G.cf.s)G.cf.s[k]=P.t;chips();save();if(TP===P)ui(P);if(pt(P)=='c'){if(waitRoll&&TP===P){const r=waitRoll;waitRoll=null;$('#die').disabled=true;$('#die').classList.remove('go');r()}if(waitPick&&TP===P){const w=waitPick;waitPick=null;hl([]);w.r(best(w.ms))}if(msgR&&TP===P)msgOK()}toast(P.n+': '+SEATT[P.t])}};
+$('#seats').onclick=e=>{const b=e.target.closest('.seat');if(!b)return;const k=+b.dataset.k,o=CF.pr?['h','c']:['h','c','x'];CF.s[k]=o[(o.indexOf(CF.s[k])+1)%o.length];sv();setupUI();liveSet(k,CF.s[k])};
+function liveSet(k,t){const P=G&&!G.over&&G.pl.find(Q=>Q.k==k);if(P&&t!='x'){P.t=t;if(G.cf&&G.cf.s)G.cf.s[k]=P.t;chips();save();if(TP===P)ui(P);if(pt(P)=='c'){if(waitRoll&&TP===P){const r=waitRoll;waitRoll=null;$('#die').disabled=true;$('#die').classList.remove('go');r()}if(waitPick&&TP===P){const w=waitPick;waitPick=null;hl([]);w.r(best(w.ms))}if(msgR&&TP===P)msgOK()}toast(P.n+': '+SEATT[P.t]);lvUI()}}
+function lvUI(){const g=G&&!G.over;$('#lvS').style.display=g?'':'none';if(!g)return;$('#seatsL').innerHTML=G.pl.map(P=>`<button class="seat" data-k="${P.k}" style="--c:${P.c}"><i></i><b>${esc(P.n)}</b>${G.pairs?`<small>Pareja ${'ABC'[P.team]}</small>`:''}<span>${SEATT[P.t]}</span></button>`).join('')}
+$('#seatsL').onclick=e=>{const b=e.target.closest('.seat');if(!b)return;const k=+b.dataset.k,P=G&&G.pl.find(Q=>Q.k==k);if(!P)return;const t=P.t=='h'?'c':'h';CF.s[k]=t;sv();setupUI(1);liveSet(k,t)};
 $('#cols').oninput=e=>{const nn=e.target.dataset.n;if(nn!==undefined){CF.nm=CF.nm||[];CF.nm[+nn]=e.target.value;sv();setupUI(1);return}const k=e.target.dataset.k;if(k===undefined)return;CF.col=CF.col||[];CF.col[+k]=e.target.value;sv();setupUI(1)};
 $('#sat').oninput=e=>{CF.sat=+e.target.value;sv();setupUI(1)};
 $('#colR').onclick=()=>{CF.col=[];CF.sat=1;sv();$('#cols').innerHTML='';setupUI()};
@@ -247,7 +252,7 @@ $('#go').onclick=()=>{if(CF.s.slice(0,CF.n).filter(t=>t!='x').length<2)return $(
 $('#cont').onclick=()=>{const s=loadSave();if(s)newGame(s)};
 $('#hQ').onclick=()=>$('#go').onclick();$('#hC').onclick=()=>openMenu(1);
 $('#die').onclick=()=>{if(waitRoll){const r=waitRoll;waitRoll=null;r()}};
-function openMenu(cfg){const g=G&&!G.over;paused=!!g;tgs();setupUI(!!G);$('#mT').textContent=g?'Pausa':'Menú';$('#mRes').style.display=g?'':'none';$('#mNew').style.display=g?'':'none';$('#dP').open=!!cfg||!g;$('#menu').classList.remove('hide');$('#menu').scrollTop=0}
+function openMenu(cfg){const g=G&&!G.over;paused=!!g;tgs();setupUI(!!G);lvUI();$('#mT').textContent=g?'Pausa':'Menú';$('#mRes').style.display=g?'':'none';$('#mNew').style.display=g?'':'none';$('#dP').open=!!cfg||!g;$('#menu').classList.remove('hide');$('#menu').scrollTop=0}
 $('#menuB').onclick=()=>openMenu();$('#mX').onclick=()=>{$('#menu').classList.add('hide');paused=false};
 $('#mRes').onclick=()=>{$('#menu').classList.add('hide');paused=false};
 $('#mNew').onclick=()=>{$('#menu').classList.add('hide');home()};

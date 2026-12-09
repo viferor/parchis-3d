@@ -55,7 +55,7 @@ h2{font-size:32px}
 .seg{display:flex;background:var(--sf);border-radius:14px;padding:4px;gap:4px}
 .seg button{flex:1;min-height:44px;border:0;border-radius:11px;background:none}
 .seg button.on{background:var(--card);box-shadow:0 2px 6px #0002;font-weight:600}
-#seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#seats,#seatsL{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .seat{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:9px;align-items:center;text-align:left;min-height:58px;border:2px solid var(--c);border-radius:14px;background:color-mix(in srgb,var(--c) 12%,transparent);padding:7px 10px}
 .seat i{grid-row:span 3;width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 -4px 0 #0003}
 .seat b{font-weight:600}
